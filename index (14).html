@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ansiolíticos — Repaso Interactivo | UPS</title>
+<style>
+  :root {
+    --bg: #0D1B2A;
+    --bg2: #1B2A4A;
+    --bg3: #1E3A5C;
+    --accent: #3A8FC1;
+    --accent2: #0D7A5F;
+    --danger: #E05A47;
+    --warn: #D4861A;
+    --success: #2ECC71;
+    --text: #EEF2F6;
+    --text2: #8FA3B1;
+    --gold: #F0C040;
+    --purple: #7C3AED;
+    --card-r: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; }
+
+  /* ── REGISTRO ─────────────────────────────────────────────── */
+  #registro {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 30% 50%, #1B2A4A 0%, #0D1B2A 70%);
+    padding: 20px;
+  }
+  .reg-card {
+    background: var(--bg2); border-radius: 20px; padding: 48px 40px;
+    max-width: 480px; width: 100%; border: 1px solid #2A4A6A;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .reg-badge { background: var(--accent); color: white; font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 20px; }
+  .reg-title { font-size: 32px; font-weight: 800; margin-bottom: 6px; }
+  .reg-sub { color: var(--text2); margin-bottom: 32px; font-size: 14px; line-height: 1.5; }
+  .reg-label { font-size: 12px; font-weight: 600; color: var(--text2); letter-spacing: 1px; margin-bottom: 6px; }
+  .reg-input { width: 100%; background: #0D1B2A; border: 1.5px solid #2A4A6A; border-radius: 8px;
+    padding: 12px 16px; color: var(--text); font-size: 15px; outline: none; transition: border .2s; margin-bottom: 18px; }
+  .reg-input:focus { border-color: var(--accent); }
+  .reg-btn { width: 100%; background: var(--accent); color: white; border: none; border-radius: 10px;
+    padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background .2s, transform .1s; }
+  .reg-btn:hover { background: #2A7AB1; transform: translateY(-1px); }
+  .reg-docente { margin-top: 24px; padding-top: 20px; border-top: 1px solid #2A4A6A;
+    font-size: 12px; color: var(--text2); text-align: center; }
+  .reg-docente strong { color: var(--accent); }
+
+  /* ── LAYOUT PRINCIPAL ─────────────────────────────────────── */
+  #app { display: none; min-height: 100vh; flex-direction: column; }
+
+  /* ── HEADER ───────────────────────────────────────────────── */
+  header {
+    background: var(--bg2); border-bottom: 1px solid #2A4A6A;
+    padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-logo { font-size: 18px; font-weight: 800; color: var(--text); }
+  .header-logo span { color: var(--accent); }
+  .header-user { font-size: 13px; color: var(--text2); }
+  .header-user strong { color: var(--text); }
+
+  /* ── NAV TABS ─────────────────────────────────────────────── */
+  nav {
+    background: var(--bg2); padding: 0 24px;
+    display: flex; gap: 4px; border-bottom: 1px solid #2A4A6A; overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 14px 20px; font-size: 13px; font-weight: 600; color: var(--text2);
+    border: none; background: transparent; cursor: pointer; border-bottom: 3px solid transparent;
+    white-space: nowrap; transition: color .2s, border-color .2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── MAIN CONTENT ─────────────────────────────────────────── */
+  main { flex: 1; padding: 28px 24px; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+  /* ── SECTION ──────────────────────────────────────────────── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── THEORY ───────────────────────────────────────────────── */
+  .theory-grid { display: grid; gap: 20px; }
+  .theory-block { background: var(--bg2); border-radius: var(--card-r); padding: 24px; border: 1px solid #2A4A6A; }
+  .theory-block h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .theory-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .theory-table th { background: #0D1B2A; color: var(--accent); font-weight: 700; padding: 10px 12px; text-align: left; font-size: 11px; letter-spacing: .8px; }
+  .theory-table td { padding: 9px 12px; border-bottom: 1px solid #2A4A6A; vertical-align: top; line-height: 1.4; }
+  .theory-table tr:last-child td { border-bottom: none; }
+  .theory-table tr:hover td { background: rgba(58,143,193,0.06); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10.5px; font-weight: 700; }
+  .badge-blue { background: rgba(58,143,193,0.2); color: #7EC8F5; }
+  .badge-green { background: rgba(13,122,95,0.25); color: #4CD4A8; }
+  .badge-purple { background: rgba(124,58,237,0.25); color: #C4B5FD; }
+  .badge-orange { background: rgba(212,134,26,0.25); color: #FBB948; }
+  .badge-teal { background: rgba(0,180,180,0.2); color: #5EE7E7; }
+  .badge-red { background: rgba(224,90,71,0.2); color: #F9A395; }
+  .teoria-rule { background: rgba(58,143,193,0.1); border-left: 3px solid var(--accent); border-radius: 6px; padding: 12px 16px; margin: 8px 0; font-size: 13px; line-height: 1.55; }
+  .teoria-rule strong { color: var(--accent); }
+  .teoria-danger { background: rgba(224,90,71,0.1); border-left: 3px solid var(--danger); border-radius: 6px; padding: 12px 16px; margin: 8px 0; font-size: 13px; line-height: 1.55; }
+  .teoria-danger strong { color: var(--danger); }
+  .teoria-warn { background: rgba(212,134,26,0.1); border-left: 3px solid var(--warn); border-radius: 6px; padding: 12px 16px; margin: 8px 0; font-size: 13px; line-height: 1.55; }
+  .teoria-warn strong { color: var(--warn); }
+  .vida-media-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .vm-card { border-radius: 10px; padding: 16px; }
+  .vm-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .vm-card p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .vm-card em { display: block; margin-top: 8px; font-size: 11px; color: var(--text2); font-style: italic; }
+  .vm-short { background: rgba(13,122,95,0.15); border: 1px solid rgba(13,122,95,0.4); }
+  .vm-short h4 { color: #4CD4A8; }
+  .vm-mid { background: rgba(58,143,193,0.15); border: 1px solid rgba(58,143,193,0.4); }
+  .vm-mid h4 { color: #7EC8F5; }
+  .vm-long { background: rgba(224,90,71,0.12); border: 1px solid rgba(224,90,71,0.4); }
+  .vm-long h4 { color: #F9A395; }
+  .pop-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .pop-card { border-radius: 10px; padding: 16px; border: 1px solid #2A4A6A; }
+  .pop-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .pop-card ul { padding-left: 16px; font-size: 12px; color: var(--text2); line-height: 1.7; }
+  .pop-card ul li strong { color: var(--text); }
+
+  /* ── SCORE BAR ────────────────────────────────────────────── */
+  .score-bar { background: var(--bg2); border-radius: 10px; padding: 16px 20px; margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border: 1px solid #2A4A6A; }
+  .score-item { text-align: center; }
+  .score-num { font-size: 26px; font-weight: 800; color: var(--accent); }
+  .score-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .progress-bar { height: 6px; background: #2A4A6A; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .4s; }
+
+  /* ── FLASHCARD ────────────────────────────────────────────── */
+  .fc-wrap { perspective: 1200px; max-width: 680px; margin: 0 auto 24px; }
+  .fc-inner { position: relative; height: 320px; transform-style: preserve-3d; transition: transform .55s ease; cursor: pointer; }
+  .fc-inner.flipped { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute; inset: 0; border-radius: 18px; padding: 36px 40px;
+    backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center;
+    border: 1.5px solid #2A4A6A;
+  }
+  .fc-front { background: var(--bg2); align-items: center; text-align: center; }
+  .fc-back { background: #122038; transform: rotateY(180deg); }
+  .fc-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--text2); margin-bottom: 12px; }
+  .fc-drug { font-size: 36px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .fc-commercial { font-size: 14px; color: var(--text2); font-style: italic; }
+  .fc-hint { font-size: 12px; color: var(--text2); margin-top: 20px; }
+  .fc-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: flex-start; }
+  .fc-key { font-size: 11px; font-weight: 700; letter-spacing: .8px; color: var(--accent); min-width: 110px; padding-top: 1px; }
+  .fc-val { font-size: 13px; color: var(--text); line-height: 1.45; }
+  .fc-val.danger { color: #F9A395; }
+  .fc-actions { display: flex; gap: 12px; justify-content: center; max-width: 680px; margin: 0 auto; }
+  .fc-btn { flex: 1; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; transition: transform .1s, opacity .2s; }
+  .fc-btn:hover { transform: translateY(-2px); }
+  .btn-fail { background: rgba(224,90,71,0.2); color: #F9A395; border: 1.5px solid rgba(224,90,71,0.4); }
+  .btn-pass { background: rgba(46,204,113,0.2); color: #2ECC71; border: 1.5px solid rgba(46,204,113,0.4); }
+  .btn-flip { background: var(--bg3); color: var(--text2); border: 1.5px solid #2A4A6A; max-width: 200px; margin: 0 auto; display: block; }
+  .fc-counter { text-align: center; color: var(--text2); font-size: 13px; margin-bottom: 16px; }
+
+  /* ── QUIZ (Casos + Contra) ────────────────────────────────── */
+  .quiz-card { background: var(--bg2); border-radius: var(--card-r); padding: 28px; margin-bottom: 20px; border: 1px solid #2A4A6A; }
+  .quiz-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+  .quiz-badge.caso { background: rgba(58,143,193,0.2); color: #7EC8F5; }
+  .quiz-badge.contra { background: rgba(224,90,71,0.2); color: #F9A395; }
+  .quiz-q { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
+  .quiz-context { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 20px; padding: 14px; background: #0D1B2A; border-radius: 8px; border-left: 3px solid var(--accent); }
+  .quiz-opts { display: grid; gap: 10px; }
+  .quiz-opt { padding: 14px 18px; border-radius: 10px; border: 1.5px solid #2A4A6A; background: transparent;
+    color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; text-align: left;
+    transition: border-color .2s, background .2s; line-height: 1.4; }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(58,143,193,0.08); }
+  .quiz-opt.correct { border-color: var(--success); background: rgba(46,204,113,0.12); color: #2ECC71; }
+  .quiz-opt.wrong { border-color: var(--danger); background: rgba(224,90,71,0.12); color: #F9A395; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 10px; font-size: 13px; line-height: 1.6; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(46,204,113,0.1); border: 1px solid rgba(46,204,113,0.3); color: #A8EDCA; }
+  .quiz-feedback.no { background: rgba(224,90,71,0.1); border: 1px solid rgba(224,90,71,0.3); color: #F9A395; }
+  .quiz-next { margin-top: 14px; padding: 12px 24px; background: var(--accent); color: white; border: none;
+    border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; display: none; transition: background .2s; }
+  .quiz-next:hover { background: #2A7AB1; }
+  .quiz-next.show { display: inline-block; }
+
+  /* 3-option contraindication */
+  .contra-opts { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .contra-opt { padding: 16px 10px; border-radius: 10px; border: 1.5px solid #2A4A6A;
+    background: transparent; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+    text-align: center; transition: all .2s; }
+  .contra-opt:hover:not(:disabled) { transform: translateY(-2px); }
+  .co-safe:hover:not(:disabled) { border-color: var(--success); background: rgba(46,204,113,0.1); }
+  .co-caution:hover:not(:disabled) { border-color: var(--warn); background: rgba(212,134,26,0.1); }
+  .co-contra:hover:not(:disabled) { border-color: var(--danger); background: rgba(224,90,71,0.1); }
+  .co-safe.selected { border-color: var(--success); background: rgba(46,204,113,0.15); color: #2ECC71; }
+  .co-caution.selected { border-color: var(--warn); background: rgba(212,134,26,0.15); color: #FBB948; }
+  .co-contra.selected { border-color: var(--danger); background: rgba(224,90,71,0.15); color: #F9A395; }
+
+  /* ── RESULT SUMMARY ───────────────────────────────────────── */
+  .result-box { background: var(--bg2); border-radius: 14px; padding: 32px; text-align: center; border: 1px solid #2A4A6A; max-width: 500px; margin: 0 auto; }
+  .result-emoji { font-size: 56px; margin-bottom: 16px; }
+  .result-title { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .result-score { font-size: 48px; font-weight: 900; color: var(--accent); margin: 12px 0; }
+  .result-sub { color: var(--text2); font-size: 14px; margin-bottom: 24px; }
+  .result-btn { padding: 13px 28px; background: var(--accent); color: white; border: none; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer; margin: 6px; transition: background .2s; }
+  .result-btn:hover { background: #2A7AB1; }
+  .result-btn.sec { background: var(--bg3); border: 1.5px solid #2A4A6A; }
+  .result-btn.sec:hover { background: #2A4A6A; }
+  .send-status { margin-top: 14px; font-size: 12px; color: var(--text2); }
+  .send-status.ok { color: var(--success); }
+  .send-status.err { color: var(--danger); }
+
+  /* ── EMPTY / COMPLETE ─────────────────────────────────────── */
+  .mode-complete { text-align: center; padding: 60px 20px; }
+  .mode-complete h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .mode-complete p { color: var(--text2); margin-bottom: 24px; }
+
+  /* ── UTIL ─────────────────────────────────────────────────── */
+  .section-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .section-sub { color: var(--text2); font-size: 13px; margin-bottom: 24px; line-height: 1.5; }
+  .restart-btn { padding: 10px 22px; background: var(--bg3); border: 1.5px solid #2A4A6A; color: var(--text);
+    border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 20px; }
+  .restart-btn:hover { background: #2A4A6A; }
+  @media (max-width: 600px) {
+    .vida-media-grid, .pop-grid { grid-template-columns: 1fr; }
+    .contra-opts { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .fc-front, .fc-back { padding: 24px 20px; }
+    .fc-drug { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ REGISTRO -->
+<div id="registro">
+  <div class="reg-card">
+    <span class="reg-badge">UPS · PSICOFARMACOLOGÍA</span>
+    <div class="reg-title">💊 Ansiolíticos</div>
+    <div class="reg-sub">Repaso interactivo — Clasificación, Dosificación y Contraindicaciones.<br>Docente: <strong>Bryan Palma</strong></div>
+    <div class="reg-label">TU NOMBRE COMPLETO</div>
+    <input class="reg-input" id="reg-nombre" type="text" placeholder="Ej: María García López" autocomplete="off">
+    <div class="reg-label">PARALELO / CLASE</div>
+    <input class="reg-input" id="reg-clase" type="text" placeholder="Ej: Psicofarmacología A — 2025" autocomplete="off">
+    <button class="reg-btn" onclick="iniciarApp()">Comenzar repaso →</button>
+    <div class="reg-docente">Tus resultados serán enviados a<br><strong>Docente Bryan Palma</strong> en tiempo real</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ APP -->
+<div id="app">
+  <header>
+    <div class="header-logo">💊 <span>Ansiolíticos</span> — UPS</div>
+    <div class="header-user">Estudiante: <strong id="h-nombre"></strong> &nbsp;|&nbsp; <span id="h-clase"></span></div>
+  </header>
+  <nav>
+    <button class="tab-btn active" onclick="showTab('teoria')">📚 Teoría</button>
+    <button class="tab-btn" onclick="showTab('flashcards')">🃏 Flashcards</button>
+    <button class="tab-btn" onclick="showTab('casos')">🏥 Casos Clínicos</button>
+    <button class="tab-btn" onclick="showTab('contra')">⛔ Contraindicaciones</button>
+  </nav>
+  <main>
+
+    <!-- ════════════════════════════ TEORÍA -->
+    <div id="sec-teoria" class="section active">
+      <div class="section-title">📚 Referencia Teórica</div>
+      <div class="section-sub">Consulta este apartado antes de practicar. Contiene todo lo que necesitas saber sobre ansiolíticos.</div>
+      <div class="theory-grid">
+
+        <!-- Vida media -->
+        <div class="theory-block">
+          <h3>⏱️ ¿Qué significa vida media?</h3>
+          <div class="teoria-rule"><strong>Definición:</strong> Tiempo que tarda el organismo en eliminar el 50% del fármaco en sangre. Para calcular eliminación casi completa: <strong>vida media × 5 = 97% eliminado.</strong></div>
+          <div class="vida-media-grid" style="margin-top:14px">
+            <div class="vm-card vm-short">
+              <h4>⚡ CORTA (6–12 h)</h4>
+              <p>Desaparece rápido. Requiere varias dosis/día. Menor acumulación pero mayor riesgo de rebote ansioso entre dosis. Abstinencia aparece pronto.</p>
+              <em>Ej: Oxazepam, Triazolam, Midazolam</em>
+            </div>
+            <div class="vm-card vm-mid">
+              <h4>⚖️ INTERMEDIA (12–40 h)</h4>
+              <p>Balance entre eficacia y seguridad. 2–3 dosis/día. El cuerpo lo elimina en 2–4 días. Es el grupo más usado en la práctica clínica.</p>
+              <em>Ej: Lorazepam, Alprazolam, Bromazepam</em>
+            </div>
+            <div class="vm-card vm-long">
+              <h4>🐢 LARGA (40–200 h)</h4>
+              <p>Permanece días en el cuerpo. Riesgo de acumulación en adultos mayores → sedación, deterioro cognitivo, caídas. Suspensión muy gradual.</p>
+              <em>Ej: Diazepam (hasta 200 h c/metabolitos), Clonazepam</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla maestra fármacos -->
+        <div class="theory-block">
+          <h3>💊 Tabla maestra de fármacos ansiolíticos</h3>
+          <div style="overflow-x:auto">
+          <table class="theory-table">
+            <tr><th>Fármaco</th><th>Nombre comercial</th><th>Clase</th><th>Vida media</th><th>Dosis habitual</th><th>Ecuador MSP</th></tr>
+            <tr><td><strong>Diazepam</strong></td><td>Valium</td><td><span class="badge badge-blue">BZD larga</span></td><td>20–100 h<br><small style="color:var(--text2)">(metab: 200 h)</small></td><td>5–40 mg/día</td><td>✅ Sí</td></tr>
+            <tr><td><strong>Clonazepam</strong></td><td>Rivotril</td><td><span class="badge badge-blue">BZD larga</span></td><td>18–60 h</td><td>0.5–4 mg/día (ansiedad)</td><td>✅ Sí</td></tr>
+            <tr><td><strong>Lorazepam</strong></td><td>Ativan</td><td><span class="badge badge-teal">BZD intermedia</span></td><td>10–20 h</td><td>1–4 mg/día</td><td>✅ Sí</td></tr>
+            <tr><td><strong>Alprazolam</strong></td><td>Xanax / Tafil</td><td><span class="badge badge-teal">BZD intermedia</span></td><td>6–27 h</td><td>0.25–4 mg/día</td><td>🏪 Farm. privada</td></tr>
+            <tr><td><strong>Bromazepam</strong></td><td>Lexotan</td><td><span class="badge badge-teal">BZD intermedia</span></td><td>10–20 h</td><td>3–9 mg/día</td><td>🏪 Farm. privada</td></tr>
+            <tr><td><strong>Oxazepam</strong></td><td>Seresta</td><td><span class="badge badge-green">BZD corta</span></td><td>5–15 h</td><td>10–30 mg/día</td><td>⬆️ Importación</td></tr>
+            <tr><td><strong>Midazolam</strong></td><td>Dormicum</td><td><span class="badge badge-green">BZD corta</span></td><td>1.5–2.5 h</td><td>1–5 mg IV (procedimientos)</td><td>🏥 Hospitalario</td></tr>
+            <tr><td><strong>Buspirona</strong></td><td>Buspar</td><td><span class="badge badge-green">No BZD – 5HT1A</span></td><td>2–3 h <br><small style="color:var(--text2)">(efecto: 2–4 sem)</small></td><td>15–60 mg/día</td><td>🏪 Farm. privada</td></tr>
+            <tr><td><strong>Sertralina</strong></td><td>Zoloft / Anerol</td><td><span class="badge badge-purple">ISRS</span></td><td>26 h</td><td>50–200 mg/día</td><td>✅ Sí</td></tr>
+            <tr><td><strong>Escitalopram</strong></td><td>Lexapro</td><td><span class="badge badge-purple">ISRS</span></td><td>27–32 h</td><td>10–20 mg/día</td><td>✅ Sí</td></tr>
+            <tr><td><strong>Venlafaxina</strong></td><td>Effexor</td><td><span class="badge badge-purple">IRSN</span></td><td>5 h (metab: 11 h)</td><td>75–225 mg/día</td><td>✅ Sí</td></tr>
+            <tr><td><strong>Pregabalina</strong></td><td>Lyrica</td><td><span class="badge badge-orange">Anticonvulsivante</span></td><td>6 h</td><td>150–600 mg/día</td><td>🏪 Farm. privada</td></tr>
+            <tr><td><strong>Hidroxizina</strong></td><td>Atarax</td><td><span class="badge badge-orange">Antihistamínico</span></td><td>20 h</td><td>25–100 mg/día</td><td>✅ Sí</td></tr>
+          </table>
+          </div>
+        </div>
+
+        <!-- Reglas clínicas clave -->
+        <div class="theory-block">
+          <h3>🔑 Reglas clínicas que no debes olvidar</h3>
+          <div class="teoria-rule"><strong>Regla 1:</strong> Vida media × 5 = eliminación al 97%. Diazepam con metab. 200 h → tarda ~41 días en eliminarse completamente.</div>
+          <div class="teoria-rule"><strong>Regla 2:</strong> Las BZD para ansiedad NO deben usarse más de 2–4 semanas. La dependencia física aparece desde las 3–6 semanas de uso continuo.</div>
+          <div class="teoria-rule"><strong>Regla 3:</strong> Nunca suspender BZD de forma abrupta. Reducir 10–25% de la dosis por semana. La abstinencia brusca puede causar convulsiones.</div>
+          <div class="teoria-rule"><strong>Regla 4:</strong> En adultos mayores: preferir siempre BZD sin metabolitos activos (lorazepam, oxazepam). Evitar diazepam y clonazepam.</div>
+          <div class="teoria-rule"><strong>Regla 5:</strong> La buspirona NO funciona en pacientes que ya tomaron BZD porque el cerebro ya adaptó su sistema GABA. No sirve de "sustituto rápido".</div>
+          <div class="teoria-rule"><strong>Regla 6:</strong> Los ISRS pueden aumentar la ansiedad en las primeras 1–2 semanas. Es normal y no significa que el fármaco esté fallando. El paciente debe saberlo.</div>
+          <div class="teoria-danger"><strong>⛔ Regla 7 — CRÍTICA:</strong> BZD + Alcohol u Opioides = depresión respiratoria grave. El riesgo de muerte es real. Preguntar SIEMPRE si el paciente consume alcohol o toma opioides.</div>
+          <div class="teoria-danger"><strong>⛔ Regla 8 — CRÍTICA:</strong> ISRS + IMAO = síndrome serotoninérgico (emergencia médica: hipertermia, agitación, convulsiones). Intervalo obligatorio de 14 días entre ambos (5 semanas si se suspende fluoxetina).</div>
+          <div class="teoria-warn"><strong>⚠ Regla 9:</strong> El psicólogo NO prescribe, pero DEBE conocer los rangos de dosis para identificar sobredosificación, orientar al paciente y comunicarse con el médico.</div>
+          <div class="teoria-warn"><strong>⚠ Regla 10:</strong> Primera línea actual para la mayoría de trastornos de ansiedad: ISRS/IRSN — no benzodiacepinas. Las guías NICE (2019) y APA (2020) son claras en esto.</div>
+        </div>
+
+        <!-- Contraindicaciones -->
+        <div class="theory-block">
+          <h3>⛔ Contraindicaciones absolutas — BZD</h3>
+          <table class="theory-table">
+            <tr><th>Condición</th><th>¿Por qué?</th></tr>
+            <tr><td>Miastenia gravis</td><td>Las BZD potencian el bloqueo neuromuscular → parálisis respiratoria</td></tr>
+            <tr><td>Apnea del sueño no tratada</td><td>Relajan la musculatura de la vía aérea → paros respiratorios nocturnos</td></tr>
+            <tr><td>Insuficiencia respiratoria grave / EPOC severo</td><td>Deprimen el centro respiratorio → hipoxia</td></tr>
+            <tr><td>Intoxicación aguda por alcohol u opioides</td><td>Potenciación multiplicativa de depresión del SNC → muerte</td></tr>
+            <tr><td>1er trimestre de embarazo</td><td>Riesgo de labio/paladar hendido. Síndrome floppy infant cerca del parto</td></tr>
+            <tr><td>Alergia conocida a BZD</td><td>Reacción de hipersensibilidad</td></tr>
+          </table>
+          <div style="margin-top:14px">
+          <h3 style="margin-bottom:12px">⚠️ Contraindicaciones relativas — BZD</h3>
+          <table class="theory-table">
+            <tr><th>Condición</th><th>Manejo</th></tr>
+            <tr><td>Adultos mayores (&gt;65 años)</td><td>Usar solo BZD sin metabolitos activos (lorazepam, oxazepam). Dosis mínima. Monitorear caídas.</td></tr>
+            <tr><td>Hepatopatía</td><td>Preferir BZD por conjugación directa (lorazepam, oxazepam). Evitar diazepam y clonazepam.</td></tr>
+            <tr><td>Historia de adicción</td><td>Riesgo elevado de abuso. Preferir buspirona o ISRS. Si se usa BZD: duración muy corta y supervisión estrecha.</td></tr>
+            <tr><td>Embarazo 2do–3er trimestre</td><td>Solo si beneficio &gt; riesgo, bajo supervisión psiquiátrica</td></tr>
+            <tr><td>Depresión mayor comórbida</td><td>Las BZD pueden empeorar la depresión subyacente</td></tr>
+          </table>
+          </div>
+        </div>
+
+        <!-- Poblaciones especiales -->
+        <div class="theory-block">
+          <h3>👥 Poblaciones especiales</h3>
+          <div class="pop-grid">
+            <div class="pop-card" style="background:rgba(224,90,71,0.08);border-color:rgba(224,90,71,0.3)">
+              <h4 style="color:#F9A395">🤰 Embarazo y lactancia</h4>
+              <ul>
+                <li><strong>Evitar:</strong> BZD (1er trim.), paroxetina (cardiopatía congénita)</li>
+                <li><strong>Con cautela:</strong> Sertralina / escitalopram (datos aceptables)</li>
+                <li><strong>Segura (2do trim.):</strong> Hidroxizina</li>
+                <li><strong>Siempre preferir:</strong> TCC como primera línea</li>
+                <li><strong>Parto:</strong> BZD → síndrome floppy infant en el RN</li>
+              </ul>
+            </div>
+            <div class="pop-card" style="background:rgba(13,122,95,0.08);border-color:rgba(13,122,95,0.3)">
+              <h4 style="color:#4CD4A8">👴 Adultos mayores (&gt;65 años)</h4>
+              <ul>
+                <li><strong>Evitar (Beers 2019):</strong> Diazepam, clonazepam, triazolam</li>
+                <li><strong>Si es necesario:</strong> Lorazepam u oxazepam (sin metabolitos activos)</li>
+                <li><strong>Primera línea:</strong> ISRS a dosis reducida</li>
+                <li><strong>Monitorear:</strong> Caídas, deterioro cognitivo, sedación</li>
+                <li><strong>Regla:</strong> "Start low, go slow"</li>
+              </ul>
+            </div>
+            <div class="pop-card" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.3)">
+              <h4 style="color:#C4B5FD">🧒 Niños y adolescentes</h4>
+              <ul>
+                <li><strong>No indicadas:</strong> BZD para ansiedad en menores</li>
+                <li><strong>Primera línea farmaco:</strong> ISRS (sertralina, fluoxetina)</li>
+                <li><strong>Siempre:</strong> Bajo supervisión psiquiátrica pediátrica</li>
+                <li><strong>Principal intervención:</strong> TCC con componente familiar</li>
+                <li><strong>FDA:</strong> Advertencia de ideación suicida con ISRS en adolescentes — requiere monitoreo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════ FLASHCARDS -->
+    <div id="sec-flashcards" class="section">
+      <div class="section-title">🃏 Flashcards de repaso</div>
+      <div class="section-sub">Haz clic en la tarjeta para voltearla y ver los datos. Marca si lo sabías o no — las tarjetas falladas vuelven a aparecer.</div>
+      <div id="fc-score-bar" class="score-bar">
+        <div class="score-item"><div class="score-num" id="fc-aciertos">0</div><div class="score-lbl">Correctas</div></div>
+        <div class="score-item"><div class="score-num" id="fc-fallos" style="color:var(--danger)">0</div><div class="score-lbl">A repasar</div></div>
+        <div class="score-item"><div class="score-num" id="fc-restantes">13</div><div class="score-lbl">Restantes</div></div>
+        <div style="flex:1;min-width:120px"><div class="progress-bar"><div class="progress-fill" id="fc-progress" style="width:0%"></div></div><div style="font-size:11px;color:var(--text2);margin-top:4px" id="fc-pct">0% completado</div></div>
+      </div>
+      <div class="fc-counter" id="fc-counter">Tarjeta 1 de 13</div>
+      <div class="fc-wrap">
+        <div class="fc-inner" id="fc-card" onclick="flipCard()">
+          <div class="fc-front" id="fc-front">
+            <div class="fc-label">FÁRMACO</div>
+            <div class="fc-drug" id="fc-drug-name"></div>
+            <div class="fc-commercial" id="fc-commercial"></div>
+            <div class="fc-hint">👆 Haz clic para ver los datos</div>
+          </div>
+          <div class="fc-back" id="fc-back">
+            <div class="fc-row"><div class="fc-key">CLASE</div><div class="fc-val" id="fc-clase-val"></div></div>
+            <div class="fc-row"><div class="fc-key">VIDA MEDIA</div><div class="fc-val" id="fc-vm-val"></div></div>
+            <div class="fc-row"><div class="fc-key">DOSIS HABITUAL</div><div class="fc-val" id="fc-dosis-val"></div></div>
+            <div class="fc-row"><div class="fc-key">INDICACIONES</div><div class="fc-val" id="fc-ind-val"></div></div>
+            <div class="fc-row"><div class="fc-key">⛔ CUIDADO CON</div><div class="fc-val danger" id="fc-contra-val"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-actions" id="fc-actions" style="display:none">
+        <button class="fc-btn btn-fail" onclick="fcVoto(false)">❌ No lo sabía</button>
+        <button class="fc-btn btn-pass" onclick="fcVoto(true)">✅ Lo sabía</button>
+      </div>
+      <div id="fc-result" style="display:none"></div>
+    </div>
+
+    <!-- ════════════════════════════ CASOS CLÍNICOS -->
+    <div id="sec-casos" class="section">
+      <div class="section-title">🏥 Casos clínicos</div>
+      <div class="section-sub">Lee el perfil del paciente y elige el ansiolítico más apropiado. Recibirás feedback con la justificación clínica.</div>
+      <div id="casos-score-bar" class="score-bar">
+        <div class="score-item"><div class="score-num" id="cas-aciertos">0</div><div class="score-lbl">Correctas</div></div>
+        <div class="score-item"><div class="score-num" id="cas-total">0</div><div class="score-lbl">Respondidas</div></div>
+        <div style="flex:1;min-width:120px"><div class="progress-bar"><div class="progress-fill" id="cas-progress" style="width:0%"></div></div><div style="font-size:11px;color:var(--text2);margin-top:4px" id="cas-pct">0 de 10 casos</div></div>
+      </div>
+      <div id="casos-content"></div>
+      <div id="casos-result" style="display:none"></div>
+    </div>
+
+    <!-- ════════════════════════════ CONTRAINDICACIONES -->
+    <div id="sec-contra" class="section">
+      <div class="section-title">⛔ Contraindicaciones</div>
+      <div class="section-sub">Se muestra un perfil de paciente y un fármaco. Decide si es SEGURO, requiere PRECAUCIÓN o está CONTRAINDICADO para ese paciente.</div>
+      <div id="contra-score-bar" class="score-bar">
+        <div class="score-item"><div class="score-num" id="con-aciertos">0</div><div class="score-lbl">Correctas</div></div>
+        <div class="score-item"><div class="score-num" id="con-total">0</div><div class="score-lbl">Respondidas</div></div>
+        <div style="flex:1;min-width:120px"><div class="progress-bar"><div class="progress-fill" id="con-progress" style="width:0%"></div></div><div style="font-size:11px;color:var(--text2);margin-top:4px" id="con-pct">0 de 12 preguntas</div></div>
+      </div>
+      <div id="contra-content"></div>
+      <div id="contra-result" style="display:none"></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ═══════════════════════════════ DATA
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbx92JD6xmE4jJvI-OtM-zMAF7p0laVYg6kIQNxYE6vcp8D6bCH3lntzjx7R4q85bF2C/exec";
+
+const FARMACOS = [
+  { name:"Diazepam", commercial:"Valium", clase:"BZD acción larga", vm:"20–100 h (metabolitos hasta 200 h)", dosis:"5–40 mg/día en 2–4 tomas", indicaciones:"TAG, espasmo muscular, abstinencia alcohólica, status epilepticus", cuidado:"Adultos mayores (acumulación), hepatopatía, apnea del sueño, alcohol, embarazo" },
+  { name:"Clonazepam", commercial:"Rivotril", clase:"BZD acción larga", vm:"18–60 h", dosis:"0.25–4 mg/día (ansiedad) / 0.5–20 mg/día (epilepsia)", indicaciones:"Trastorno de pánico, epilepsia, TAG", cuidado:"Adultos mayores, sedación, dependencia — dosis de ansiedad vs epilepsia son MUY distintas" },
+  { name:"Lorazepam", commercial:"Ativan", clase:"BZD acción intermedia", vm:"10–20 h", dosis:"1–4 mg/día en 2–3 tomas", indicaciones:"Ansiedad aguda, pánico, status epilepticus IV", cuidado:"Seguro en hepatopatía leve. Dependencia con uso prolongado" },
+  { name:"Alprazolam", commercial:"Xanax / Tafil", clase:"BZD acción intermedia", vm:"6–27 h", dosis:"0.25–4 mg/día en 3 tomas", indicaciones:"TAG, trastorno de pánico", cuidado:"Alto potencial de dependencia. No en adultos mayores sin supervisión" },
+  { name:"Bromazepam", commercial:"Lexotan", clase:"BZD acción intermedia", vm:"10–20 h", dosis:"3–9 mg/día en 2–3 tomas", indicaciones:"Ansiedad situacional, ansiedad moderada", cuidado:"Dependencia con uso prolongado. No combinar con alcohol" },
+  { name:"Oxazepam", commercial:"Seresta", clase:"BZD acción corta", vm:"5–15 h", dosis:"10–30 mg/día en 3 tomas", indicaciones:"Ansiedad, abstinencia alcohólica, adultos mayores, hepatopatía", cuidado:"Seguro en hepatopatía: sin metabolitos activos. Mayor rebote al suspender" },
+  { name:"Midazolam", commercial:"Dormicum", clase:"BZD acción ultrashort", vm:"1.5–2.5 h", dosis:"1–5 mg IV (titulado según respuesta)", indicaciones:"Sedación para procedimientos, status epilepticus refractario", cuidado:"Solo uso hospitalario/controlado. Depresión respiratoria si se administra rápido" },
+  { name:"Buspirona", commercial:"Buspar / Narol", clase:"No BZD — Agonista 5-HT1A", vm:"2–3 h (efecto: 2–4 semanas)", dosis:"15–60 mg/día en 2–3 tomas", indicaciones:"TAG crónico sin componente de pánico", cuidado:"No funciona si el paciente ya tomó BZD. NO sirve para pánico agudo. Inicio de efecto: 2–4 semanas" },
+  { name:"Sertralina", commercial:"Zoloft / Anerol", clase:"ISRS — Primera línea", vm:"26 h", dosis:"50–200 mg/día (inicio: 25–50 mg)", indicaciones:"TAG, pánico, TEPT, fobia social, TOC", cuidado:"Aumento transitorio de ansiedad en primeras 2 semanas. NUNCA combinar con IMAO (14 días de intervalo)" },
+  { name:"Escitalopram", commercial:"Lexapro / Esertia", clase:"ISRS — Primera línea", vm:"27–32 h", dosis:"10–20 mg/día", indicaciones:"TAG, fobia social, depresión con ansiedad", cuidado:"Síndrome de discontinuación si se suspende abruptamente. No es dependencia sino reajuste neurobiológico" },
+  { name:"Venlafaxina", commercial:"Effexor / Efexor", clase:"IRSN — Primera línea", vm:"5 h (metab: 11 h)", dosis:"75–225 mg/día (XR: una toma diaria)", indicaciones:"TAG, pánico, fobia social, TEPT, dolor neuropático", cuidado:"A dosis bajas: actúa como ISRS. A altas: suma acción noradrenérgica. Hipertensión con dosis altas" },
+  { name:"Pregabalina", commercial:"Lyrica", clase:"Anticonvulsivante — modulador Ca++", vm:"6 h", dosis:"150–600 mg/día en 2–3 tomas", indicaciones:"TAG, ansiedad social, dolor neuropático", cuidado:"Ajustar dosis en insuficiencia renal. Leve potencial de abuso. Evitar en embarazo (categoría C)" },
+  { name:"Hidroxizina", commercial:"Atarax / Vistaril", clase:"Antihistamínico H1", vm:"20 h", dosis:"25–100 mg/día en 3–4 tomas", indicaciones:"Ansiedad situacional, pre-operatorio, urticaria ansiogéna", cuidado:"Glaucoma, retención urinaria, QT prolongado, adultos mayores (riesgo caídas). Sin dependencia." },
+];
+
+const CASOS = [
+  { badge:"caso", q:"¿Qué ansiolítico eliges para este paciente?", context:"Mario, 58 años, hepatitis C con fibrosis hepática leve, ansiedad generalizada. Ya probó buspirona sin resultado. Necesita una BZD.", opts:["Diazepam 10 mg/día","Lorazepam 2 mg/día","Clonazepam 2 mg/día","Alprazolam 1 mg/día"], correct:1, feedback:"✅ Correcto. En hepatopatía, usar BZD sin metabolitos activos: lorazepam u oxazepam. El diazepam y clonazepam producen metabolitos activos que se acumulan en el hígado dañado y pueden causar toxicidad grave. El lorazepam se elimina por conjugación directa (glucuronidación) sin generar metabolitos activos." },
+  { badge:"caso", q:"¿Cuál es la primera línea de tratamiento?", context:"Valentina, 29 años, sin enfermedades previas. Trastorno de ansiedad generalizada diagnosticado hace 2 meses. No ha recibido ningún tratamiento previo. Quiere empezar tratamiento farmacológico.", opts:["Clonazepam 1 mg/día","Diazepam 5 mg/día","Sertralina 50 mg/día","Alprazolam 0.5 mg/día"], correct:2, feedback:"✅ Correcto. Las guías NICE (2019) y APA (2020) posicionan los ISRS/IRSN como primera línea para TAG. La sertralina tiene el mejor perfil de seguridad a largo plazo, sin riesgo de dependencia. Las BZD solo se justifican como puente inicial en casos de ansiedad muy intensa mientras el ISRS hace efecto (2–6 semanas)." },
+  { badge:"caso", q:"¿Qué BZD elegirías para este paciente?", context:"Roberto, 72 años, con leve deterioro cognitivo, artrosis y ansiedad crónica. Toma varios medicamentos. Necesita algo para la ansiedad. El médico quiere usar una BZD a la dosis mínima posible.", opts:["Diazepam 5 mg","Clonazepam 0.5 mg","Lorazepam 0.5 mg","Alprazolam 0.25 mg"], correct:2, feedback:"✅ Correcto. En adultos mayores, los Criterios de Beers (2019) indican evitar BZD de vida media larga (diazepam, clonazepam) por acumulación, sedación y riesgo de caídas. El lorazepam y oxazepam son las BZD más seguras en esta población: metabolismo por conjugación sin metabolitos activos. Regla: 'start low, go slow'." },
+  { badge:"caso", q:"¿Cómo manejarías farmacológicamente este caso?", context:"Lucía, 34 años, embarazada de 22 semanas. Crisis de pánico con agorafobia. Nunca ha tomado ansiolíticos. Las crisis le impiden salir a los controles prenatales.", opts:["Clonazepam 0.5 mg/noche","Sertralina 50 mg/día + TCC","Alprazolam 0.25 mg en crisis","Diazepam 5 mg/día"], correct:1, feedback:"✅ Correcto. En el 2do trimestre, la sertralina tiene el perfil de seguridad mejor documentado entre los ISRS. Se combina con TCC, que tiene evidencia sólida para trastornos de ansiedad en embarazo. Las BZD en el 2do–3er trimestre solo se usan si el beneficio supera al riesgo, bajo supervisión psiquiátrica. El alprazolam está especialmente desaconsejado." },
+  { badge:"caso", q:"¿Qué ansiolítico es más apropiado aquí?", context:"Sebastián, 45 años, ansiedad social que le impide dar presentaciones en el trabajo. Rechaza cualquier medicamento que 'enganche'. Sin enfermedades previas.", opts:["Lorazepam 1 mg antes del evento","Sertralina 50 mg/día","Clonazepam 0.5 mg/día","Buspirona 15 mg/día"], correct:1, feedback:"✅ Correcto. La sertralina (ISRS) es primera línea para fobia social y NO genera dependencia, cumpliendo la condición del paciente. La buspirona también carece de dependencia pero no tiene buena evidencia para fobia social. El lorazepam solo serviría para el evento puntual pero genera dependencia. Se puede complementar con TCC para fobia social." },
+  { badge:"caso", q:"Un paciente lleva 8 meses tomando alprazolam. ¿Qué NO debes recomendar?", context:"Ana, 38 años, ha tomado alprazolam 1 mg/día durante 8 meses por ansiedad. Quiere dejarlo porque 'no quiere depender de pastillas'. Consulta cómo hacerlo.", opts:["Reducir 10–25% de la dosis por semana, gradualmente","Suspenderlo mañana de golpe porque ya decidió","Informar al médico y planificar reducción supervisada","Explicarle que el proceso puede tomar varios meses"], correct:1, feedback:"✅ Correcto. La suspensión abrupta de BZD tras uso prolongado puede causar: ansiedad rebote severa, insomnio, temblores, sudoración, y en casos graves — convulsiones y delirium. La reducción debe ser gradual: 10–25% de la dosis total por semana. En dependencia severa puede extenderse a meses. Siempre bajo supervisión médica." },
+  { badge:"caso", q:"¿Por qué la buspirona no funciona en este caso?", context:"Carlos, 40 años, tomó diazepam durante 3 años. Ahora quiere cambiar a buspirona porque 'dicen que no engancha'. A los 10 días dice que la buspirona 'no le hace nada'.", opts:["Porque la dosis es muy baja","Porque necesita más tiempo — 6 semanas mínimo","Porque el cerebro adaptado a BZD no responde igual a la buspirona","Porque la buspirona solo funciona para depresión"], correct:2, feedback:"✅ Correcto. Este es un punto crítico. La buspirona actúa sobre receptores 5-HT1A, no sobre GABA. Un cerebro que se adaptó durante años a la estimulación gabaérgica de las BZD no 'siente' el efecto de la buspirona de la misma forma. No es sustituto directo. La transición de BZD a buspirona requiere solapamiento cuidadoso y mucha psicoeducación." },
+  { badge:"caso", q:"¿Qué riesgo crítico debes identificar?", context:"Patricia, 52 años, toma clonazepam 1 mg/noche para dormir. En la consulta menciona que toma 'unas copitas de vino' cada noche para 'que le haga más efecto la pastilla'.", opts:["No hay riesgo porque la dosis de clonazepam es baja","Riesgo de depresión respiratoria grave — potenciación BZD+alcohol","Solo hay riesgo de dependencia emocional al vino","El problema es el insomnio, no la combinación"], correct:1, feedback:"✅ Correcto. BZD + Alcohol es una de las combinaciones más peligrosas en farmacología. Ambos deprimen el SNC por mecanismos distintos y la potenciación es multiplicativa, no aditiva. Puede causar depresión respiratoria durante el sueño, especialmente en personas con apnea no diagnosticada. El psicólogo debe comunicar este riesgo de inmediato al médico tratante." },
+  { badge:"caso", q:"¿Qué explicas al paciente sobre este síntoma?", context:"Rodrigo, 35 años, comenzó sertralina 50 mg hace 10 días para TAG. Llama preocupado porque 'está peor que antes de empezar — más nervioso e irritable'. Pregunta si debe suspenderla.", opts:["Suspender inmediatamente: es reacción adversa grave","Es normal: efecto transitorio en primeras 1–2 semanas. No suspender","Doblar la dosis para que haga efecto más rápido","Cambiar a diazepam mientras dura el efecto"], correct:1, feedback:"✅ Correcto. El aumento transitorio de ansiedad al inicio de los ISRS es un fenómeno conocido y documentado. Ocurre porque la inhibición de la recaptación de serotonina activa primero los autoreceptores somatodendríticos (5-HT1A) antes de que los receptores postsinápticos se desensibilicen. El paciente DEBE ser advertido de esto ANTES de iniciar el tratamiento para evitar abandono prematuro." },
+  { badge:"caso", q:"¿Cuál es el riesgo de esta combinación farmacológica?", context:"Elena, 48 años, tomaba fenelzina (IMAO) para depresión. Su psiquiatra la suspendió hace 5 días. Hoy el médico de cabecera le prescribe sertralina para la ansiedad.", opts:["Sin problema: ya pasaron 5 días desde el IMAO","Riesgo de síndrome serotoninérgico — el intervalo mínimo es 14 días","Solo hay riesgo si se combina con BZD, no con ISRS","El problema es la somnolencia combinada"], correct:1, feedback:"✅ Correcto. ISRS + IMAO es una de las interacciones más peligrosas en psicofarmacología. El síndrome serotoninérgico puede ser fatal: hipertermia, agitación, mioclonías, convulsiones, fallo multiorgánico. El intervalo mínimo obligatorio es 14 días tras suspender un IMAO reversible (21 días para tranilcipromina). Si se suspende fluoxetina (ISRS): esperar 5 semanas antes de iniciar IMAO, por su larga vida media." },
+];
+
+const CONTRAS = [
+  { context:"Paciente: Hombre, 68 años, con glaucoma de ángulo abierto y ansiedad moderada.", farmaco:"Diazepam 5 mg", answer:"caution", feedback:"⚠️ PRECAUCIÓN. El glaucoma de ángulo ABIERTO no es contraindicación absoluta para BZD. Sí lo es para la hidroxizina (anticolinérgico). Sin embargo, en adultos mayores el diazepam requiere precaución por acumulación, sedación y riesgo de caídas. Preferir lorazepam u oxazepam a dosis mínima." },
+  { context:"Paciente: Mujer, 28 años, embarazo de 6 semanas (1er trimestre). Ansiedad generalizada con insomnio severo.", farmaco:"Lorazepam 1 mg", answer:"contra", feedback:"⛔ CONTRAINDICADO. El primer trimestre es contraindicación para todas las BZD por riesgo de malformaciones (paladar hendido, aunque la evidencia es debatida, se aplica precaución máxima). La primera línea en este contexto es TCC. Si el farmaco es indispensable: consulta psiquiátrica obligatoria." },
+  { context:"Paciente: Hombre, 45 años, sin enfermedades previas. Ansiedad antes de examen médico mañana.", farmaco:"Hidroxizina 25 mg", answer:"safe", feedback:"✅ SEGURO. La hidroxizina es una opción apropiada para ansiedad situacional aguda en adultos sanos. No genera dependencia, no tiene potencial de abuso y su acción es suficientemente rápida (30–60 min). Es una alternativa útil cuando se quiere evitar BZD para una situación puntual." },
+  { context:"Paciente: Mujer, 35 años. Toma tranilcipromina (IMAO) hace 2 meses para depresión refractaria. Ahora presenta ansiedad generalizada.", farmaco:"Sertralina 50 mg", answer:"contra", feedback:"⛔ CONTRAINDICADO. ISRS + IMAO = síndrome serotoninérgico, potencialmente fatal. Está absolutamente contraindicado. El intervalo mínimo obligatorio es 14 días tras suspender el IMAO (o 5 semanas si se suspende fluoxetina). Esta combinación no se puede hacer simultáneamente bajo ninguna circunstancia." },
+  { context:"Paciente: Hombre, 55 años, con EPOC severo (FEV1 < 40%) y disnea en reposo. Presenta ansiedad intensa por su enfermedad.", farmaco:"Alprazolam 0.5 mg", answer:"contra", feedback:"⛔ CONTRAINDICADO. Las BZD están contraindicadas en insuficiencia respiratoria grave/EPOC severo. Deprimen el centro respiratorio, lo que en un paciente con reserva ventilatoria muy limitada puede precipitar una crisis respiratoria. En este caso se necesita manejo interdisciplinario: puede considerarse hidroxizina o buspirona bajo estricta supervisión." },
+  { context:"Paciente: Mujer, 42 años, con trastorno de ansiedad generalizada. Refiere beber 2–3 cervezas por noche 'para relajarse'.", farmaco:"Lorazepam 2 mg/día", answer:"contra", feedback:"⛔ CONTRAINDICADO. BZD + Alcohol es potencialmente letal. La potenciación de la depresión del SNC es multiplicativa, no aditiva. El riesgo de depresión respiratoria, especialmente nocturna, es muy alto. Primero debe trabajarse la reducción del consumo de alcohol. Si se necesita ansiolítico: buspirona o ISRS son opciones más seguras mientras se aborda el consumo de alcohol." },
+  { context:"Paciente: Hombre, 70 años, sin hepatopatía, con ansiedad crónica leve que le impide dormir.", farmaco:"Oxazepam 10 mg/noche", answer:"caution", feedback:"⚠️ PRECAUCIÓN. El oxazepam es la BZD más segura en adultos mayores (sin metabolitos activos, vida media corta). Es aceptable a dosis mínima con monitoreo de caídas y sedación. Sin embargo, en mayores de 65 años siempre aplica precaución y se prefiere la dosis mínima eficaz por el menor tiempo posible. Los Criterios de Beers (2019) listan todas las BZD como potencialmente inapropiadas en esta población." },
+  { context:"Paciente: Mujer, 32 años, diagnóstico de miastenia gravis. Presenta ansiedad severa.", farmaco:"Clonazepam 0.5 mg", answer:"contra", feedback:"⛔ CONTRAINDICADO. La miastenia gravis es contraindicación absoluta para todas las BZD. Las BZD potencian el bloqueo de la unión neuromuscular, lo que puede agravar la debilidad muscular y precipitar una crisis miasténica con riesgo de insuficiencia respiratoria. En este caso, se puede considerar ISRS o buspirona bajo supervisión neurológica." },
+  { context:"Paciente: Hombre, 38 años. Historia de trastorno por uso de alcohol, en recuperación hace 2 años. Ansiedad generalizada.", farmaco:"Lorazepam 1 mg/día", answer:"caution", feedback:"⚠️ PRECAUCIÓN. La historia de adicción es una contraindicación relativa para BZD por el elevado riesgo de cruce de dependencia. Si es absolutamente necesaria, se usa con duración muy corta, supervisión estrecha y nunca sin acompañamiento psicológico. La primera línea en este perfil sería un ISRS o buspirona. El médico debe estar informado del antecedente de adicción." },
+  { context:"Paciente: Mujer, 25 años, sin enfermedades previas. Trastorno de ansiedad generalizada diagnosticado. Primera consulta, sin tratamiento previo.", farmaco:"Buspirona 15 mg/día", answer:"safe", feedback:"✅ SEGURO. La buspirona es una opción apropiada para TAG en pacientes sin tratamiento previo con BZD. No genera dependencia, no produce sedación y no potencia el alcohol. La clave es informar al paciente que el efecto tarda 2–4 semanas, para evitar abandono prematuro del tratamiento. No sirve para pánico agudo." },
+  { context:"Paciente: Mujer, 55 años, con insuficiencia renal crónica (TFG 30 mL/min). Ansiedad y dolor neuropático.", farmaco:"Pregabalina 300 mg/día", answer:"caution", feedback:"⚠️ PRECAUCIÓN. La pregabalina se elimina por vía renal. En insuficiencia renal, se acumula y puede causar sedación excesiva y mareos. La dosis DEBE ajustarse según la tasa de filtración glomerular: con TFG 30–60: reducir dosis a 150 mg/día máximo; TFG < 30: dosis aún menores. Es una contraindicación relativa que requiere ajuste, no suspensión absoluta." },
+  { context:"Paciente: Hombre, 60 años, con apnea obstructiva del sueño moderada sin tratar. Insomnio y ansiedad nocturna.", farmaco:"Diazepam 5 mg/noche", answer:"contra", feedback:"⛔ CONTRAINDICADO. La apnea del sueño no tratada es contraindicación absoluta para BZD. Las BZD relajan la musculatura de la vía aérea superior y suprimen el arousal protector durante la apnea, lo que puede prolongar los episodios de apnea y producir hipoxemia grave. Primero tratar la apnea (CPAP). Luego, si persiste la ansiedad, considerar alternativas no sedantes." },
+];
+
+// ═══════════════════════════════ STATE
+let user = { nombre:"", clase:"" };
+let scores = { flashcards:0, casos:0, contra:0 };
+let fcDeck = [], fcIdx = 0, fcFlipped = false, fcAciertos = 0, fcFallos = 0;
+let casIdx = 0, casAciertos = 0;
+let conIdx = 0, conAciertos = 0;
+let sheetsSent = false;
+
+// ═══════════════════════════════ REGISTRO
+function iniciarApp() {
+  const n = document.getElementById("reg-nombre").value.trim();
+  const c = document.getElementById("reg-clase").value.trim();
+  if (!n || !c) { alert("Por favor ingresa tu nombre y paralelo."); return; }
+  user.nombre = n; user.clase = c;
+  document.getElementById("h-nombre").textContent = n;
+  document.getElementById("h-clase").textContent = c;
+  document.getElementById("registro").style.display = "none";
+  document.getElementById("app").style.display = "flex";
+  initFlashcards();
+  initCasos();
+  initContra();
+}
+
+// ═══════════════════════════════ TABS
+function showTab(tab) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("sec-" + tab).classList.add("active");
+  event.target.classList.add("active");
+}
+
+// ═══════════════════════════════ FLASHCARDS
+function initFlashcards() {
+  fcDeck = [...FARMACOS].sort(() => Math.random() - 0.5);
+  fcIdx = 0; fcFlipped = false; fcAciertos = 0; fcFallos = 0;
+  renderFC();
+}
+
+function renderFC() {
+  if (fcIdx >= fcDeck.length) { showFCResult(); return; }
+  const f = fcDeck[fcIdx];
+  document.getElementById("fc-drug-name").textContent = f.name;
+  document.getElementById("fc-commercial").textContent = f.commercial;
+  document.getElementById("fc-clase-val").textContent = f.clase;
+  document.getElementById("fc-vm-val").textContent = f.vm;
+  document.getElementById("fc-dosis-val").textContent = f.dosis;
+  document.getElementById("fc-ind-val").textContent = f.indicaciones;
+  document.getElementById("fc-contra-val").textContent = f.cuidado;
+  document.getElementById("fc-counter").textContent = `Tarjeta ${fcIdx + 1} de ${fcDeck.length}`;
+  document.getElementById("fc-card").classList.remove("flipped");
+  document.getElementById("fc-actions").style.display = "none";
+  fcFlipped = false;
+  updateFCBar();
+}
+
+function flipCard() {
+  if (!fcFlipped) {
+    document.getElementById("fc-card").classList.add("flipped");
+    document.getElementById("fc-actions").style.display = "flex";
+    fcFlipped = true;
+  }
+}
+
+function fcVoto(correct) {
+  if (correct) { fcAciertos++; fcIdx++; }
+  else { fcFallos++; const card = fcDeck.splice(fcIdx, 1)[0]; fcDeck.push(card); }
+  updateFCBar();
+  renderFC();
+}
+
+function updateFCBar() {
+  const total = FARMACOS.length;
+  const pct = Math.round((fcAciertos / total) * 100);
+  document.getElementById("fc-aciertos").textContent = fcAciertos;
+  document.getElementById("fc-fallos").textContent = fcFallos;
+  document.getElementById("fc-restantes").textContent = Math.max(0, fcDeck.length - fcIdx);
+  document.getElementById("fc-progress").style.width = pct + "%";
+  document.getElementById("fc-pct").textContent = pct + "% completado";
+}
+
+function showFCResult() {
+  const pct = Math.round((fcAciertos / FARMACOS.length) * 100);
+  scores.flashcards = pct;
+  document.getElementById("fc-score-bar").style.display = "none";
+  document.getElementById("fc-counter").style.display = "none";
+  document.querySelector(".fc-wrap").style.display = "none";
+  document.getElementById("fc-actions").style.display = "none";
+  const r = document.getElementById("fc-result");
+  r.style.display = "block";
+  r.innerHTML = `<div class="result-box">
+    <div class="result-emoji">${pct>=80?"🎉":pct>=60?"👍":"📚"}</div>
+    <div class="result-title">Flashcards completadas</div>
+    <div class="result-score">${pct}%</div>
+    <div class="result-sub">${fcAciertos} de ${FARMACOS.length} tarjetas dominadas<br>Errores: ${fcFallos} repeticiones adicionales</div>
+    <button class="result-btn" onclick="reiniciarFC()">🔄 Repetir desde el inicio</button>
+    <div class="send-status" id="fc-send-status">Enviando resultados...</div>
+  </div>`;
+  enviarParcial("Flashcards", pct, "fc-send-status");
+}
+
+function reiniciarFC() {
+  document.getElementById("fc-score-bar").style.display = "flex";
+  document.getElementById("fc-counter").style.display = "block";
+  document.querySelector(".fc-wrap").style.display = "block";
+  document.getElementById("fc-result").style.display = "none";
+  initFlashcards();
+}
+
+// ═══════════════════════════════ CASOS CLÍNICOS
+function initCasos() {
+  casIdx = 0; casAciertos = 0;
+  renderCaso();
+}
+
+function renderCaso() {
+  const container = document.getElementById("casos-content");
+  if (casIdx >= CASOS.length) { showCasosResult(); return; }
+  const c = CASOS[casIdx];
+  container.innerHTML = `
+    <div class="quiz-card">
+      <span class="quiz-badge caso">🏥 CASO ${casIdx+1} DE ${CASOS.length}</span>
+      <div class="quiz-q">${c.q}</div>
+      <div class="quiz-context">${c.context}</div>
+      <div class="quiz-opts" id="caso-opts">
+        ${c.opts.map((o,i) => `<button class="quiz-opt" onclick="responderCaso(${i})">${o}</button>`).join("")}
+      </div>
+      <div class="quiz-feedback" id="caso-feedback"></div>
+      <button class="quiz-next" id="caso-next" onclick="siguienteCaso()">${casIdx < CASOS.length-1 ? "Siguiente caso →" : "Ver resultados"}</button>
+    </div>`;
+}
+
+function responderCaso(idx) {
+  const c = CASOS[casIdx];
+  const opts = document.querySelectorAll(".quiz-opt");
+  opts.forEach(o => o.disabled = true);
+  opts[c.correct].classList.add("correct");
+  if (idx !== c.correct) opts[idx].classList.add("wrong");
+  else casAciertos++;
+  const fb = document.getElementById("caso-feedback");
+  fb.className = "quiz-feedback show " + (idx === c.correct ? "ok" : "no");
+  fb.innerHTML = c.feedback;
+  document.getElementById("caso-next").classList.add("show");
+  casIdx === c.correct ? null : null;
+  updateCasBar();
+}
+
+function siguienteCaso() {
+  casIdx++;
+  updateCasBar();
+  renderCaso();
+}
+
+function updateCasBar() {
+  const pct = CASOS.length > 0 ? Math.round((casIdx / CASOS.length) * 100) : 0;
+  document.getElementById("cas-aciertos").textContent = casAciertos;
+  document.getElementById("cas-total").textContent = Math.min(casIdx, CASOS.length);
+  document.getElementById("cas-progress").style.width = pct + "%";
+  document.getElementById("cas-pct").textContent = `${Math.min(casIdx, CASOS.length)} de ${CASOS.length} casos`;
+}
+
+function showCasosResult() {
+  const pct = Math.round((casAciertos / CASOS.length) * 100);
+  scores.casos = pct;
+  document.getElementById("casos-content").style.display = "none";
+  const r = document.getElementById("casos-result");
+  r.style.display = "block";
+  r.innerHTML = `<div class="result-box">
+    <div class="result-emoji">${pct>=80?"🎉":pct>=60?"👍":"📚"}</div>
+    <div class="result-title">Casos clínicos completados</div>
+    <div class="result-score">${pct}%</div>
+    <div class="result-sub">${casAciertos} de ${CASOS.length} casos respondidos correctamente</div>
+    <button class="result-btn" onclick="reiniciarCasos()">🔄 Repetir</button>
+    <div class="send-status" id="cas-send-status">Enviando resultados...</div>
+  </div>`;
+  enviarParcial("Casos Clínicos", pct, "cas-send-status");
+}
+
+function reiniciarCasos() {
+  document.getElementById("casos-content").style.display = "block";
+  document.getElementById("casos-result").style.display = "none";
+  initCasos();
+  updateCasBar();
+}
+
+// ═══════════════════════════════ CONTRAINDICACIONES
+function initContra() {
+  conIdx = 0; conAciertos = 0;
+  renderContra();
+}
+
+function renderContra() {
+  const container = document.getElementById("contra-content");
+  if (conIdx >= CONTRAS.length) { showContraResult(); return; }
+  const c = CONTRAS[conIdx];
+  container.innerHTML = `
+    <div class="quiz-card">
+      <span class="quiz-badge contra">⛔ PREGUNTA ${conIdx+1} DE ${CONTRAS.length}</span>
+      <div class="quiz-q">¿Es este fármaco apropiado para este paciente?</div>
+      <div class="quiz-context">${c.context}<br><br><strong style="color:var(--accent)">Fármaco propuesto: ${c.farmaco}</strong></div>
+      <div class="contra-opts">
+        <button class="contra-opt co-safe" onclick="responderContra('safe')">✅ SEGURO</button>
+        <button class="contra-opt co-caution" onclick="responderContra('caution')">⚠️ PRECAUCIÓN</button>
+        <button class="contra-opt co-contra" onclick="responderContra('contra')">⛔ CONTRAINDICADO</button>
+      </div>
+      <div class="quiz-feedback" id="contra-feedback"></div>
+      <button class="quiz-next" id="contra-next" onclick="siguienteContra()">${conIdx < CONTRAS.length-1 ? "Siguiente →" : "Ver resultados"}</button>
+    </div>`;
+}
+
+function responderContra(ans) {
+  const c = CONTRAS[conIdx];
+  document.querySelectorAll(".contra-opt").forEach(b => { b.disabled = true; });
+  const sel = document.querySelector(`.co-${ans}`);
+  sel.classList.add("selected");
+  const correct = ans === c.answer;
+  if (correct) conAciertos++;
+  const fb = document.getElementById("contra-feedback");
+  fb.className = "quiz-feedback show " + (correct ? "ok" : "no");
+  fb.innerHTML = c.feedback;
+  document.getElementById("contra-next").classList.add("show");
+  updateConBar();
+}
+
+function siguienteContra() {
+  conIdx++;
+  updateConBar();
+  renderContra();
+}
+
+function updateConBar() {
+  const pct = CONTRAS.length > 0 ? Math.round((conIdx / CONTRAS.length) * 100) : 0;
+  document.getElementById("con-aciertos").textContent = conAciertos;
+  document.getElementById("con-total").textContent = Math.min(conIdx, CONTRAS.length);
+  document.getElementById("con-progress").style.width = pct + "%";
+  document.getElementById("con-pct").textContent = `${Math.min(conIdx, CONTRAS.length)} de ${CONTRAS.length} preguntas`;
+}
+
+function showContraResult() {
+  const pct = Math.round((conAciertos / CONTRAS.length) * 100);
+  scores.contra = pct;
+  document.getElementById("contra-content").style.display = "none";
+  const r = document.getElementById("contra-result");
+  r.style.display = "block";
+  r.innerHTML = `<div class="result-box">
+    <div class="result-emoji">${pct>=80?"🎉":pct>=60?"👍":"📚"}</div>
+    <div class="result-title">Contraindicaciones completadas</div>
+    <div class="result-score">${pct}%</div>
+    <div class="result-sub">${conAciertos} de ${CONTRAS.length} respuestas correctas</div>
+    <button class="result-btn" onclick="reiniciarContra()">🔄 Repetir</button>
+    <div class="send-status" id="con-send-status">Enviando resultados...</div>
+  </div>`;
+  enviarParcial("Contraindicaciones", pct, "con-send-status");
+}
+
+function reiniciarContra() {
+  document.getElementById("contra-content").style.display = "block";
+  document.getElementById("contra-result").style.display = "none";
+  initContra();
+  updateConBar();
+}
+
+// ═══════════════════════════════ GOOGLE SHEETS
+function enviarParcial(modo, puntaje, statusId) {
+  const total = Math.round((scores.flashcards + scores.casos + scores.contra) / 3);
+  const payload = {
+    nombre: user.nombre,
+    clase: user.clase,
+    fecha: new Date().toLocaleString("es-EC"),
+    modo: modo,
+    puntaje_flashcards: scores.flashcards,
+    puntaje_casos: scores.casos,
+    puntaje_contra: scores.contra,
+    puntaje_total: total,
+    docente: "Bryan Palma"
+  };
+  const statusEl = document.getElementById(statusId);
+  fetch(SHEETS_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    if (statusEl) { statusEl.className = "send-status ok"; statusEl.textContent = "✅ Resultados enviados al Docente Bryan Palma"; }
+  }).catch(() => {
+    if (statusEl) { statusEl.className = "send-status err"; statusEl.textContent = "⚠️ No se pudo enviar — guarda tu puntaje manualmente: " + puntaje + "%"; }
+  });
+}
+</script>
+</body>
+</html>
